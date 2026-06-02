@@ -1,6 +1,6 @@
 import {createSlice} from "@reduxjs/toolkit";
 import type {UserProfile} from "../../utils/types";
-import {fetchUser, registerUser, updateUser} from "../../utils/api/accountingApi.ts";
+import {fetchUser, registerUser, updateUser} from "../api/accountingApi.ts";
 
 const initialState = {} as UserProfile;
 

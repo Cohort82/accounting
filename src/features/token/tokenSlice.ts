@@ -1,5 +1,5 @@
 import {createSlice} from "@reduxjs/toolkit";
-import {changePassword, fetchUser, registerUser} from "../../utils/api/accountingApi.ts";
+import {changePassword, fetchUser, registerUser} from "../api/accountingApi.ts";
 
 const initialState = '';
 

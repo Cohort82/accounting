@@ -1,13 +1,15 @@
+import {useAppSelector} from "../../app/hooks.ts";
+
 const ProfileData = () => {
+    const user = useAppSelector(state => state.user);
+
     return (
         <>
-            <p>First name: ???</p>
-            <p>Last name: ???</p>
-            <p>Login: ???</p>
+            <p>First name: {user.firstName}</p>
+            <p>Last name: {user.lastName}</p>
+            <p>Login: {user.login}</p>
             <ul>
-                <li>User</li>
-                <li>Moderator</li>
-                <li>Administrator</li>
+                {user.roles.map(role => <li key={role}>{role}</li>)}
             </ul>
         </>
     )

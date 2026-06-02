@@ -1,6 +1,6 @@
 import {createAsyncThunk} from "@reduxjs/toolkit";
-import type {UserRegister, UserUpdate} from "../types";
-import {BASE_URL, createToken} from "../constants.ts";
+import type {UserRegister, UserUpdate} from "../../utils/types";
+import {BASE_URL, createToken} from "../../utils/constants.ts";
 import type {RootState} from "../../app/store.ts";
 
 export const registerUser = createAsyncThunk(

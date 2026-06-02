@@ -1,14 +1,16 @@
 import {useState} from "react";
+import {useAppDispatch} from "../../app/hooks.ts";
+import {changePassword} from "../../features/api/accountingApi.ts";
 
-const ChangePassword = ({close}: {close: () => void}) => {
+const ChangePassword = ({close}: { close: () => void }) => {
     const [oldPassword, setOldPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+    const dispatch = useAppDispatch();
 
     const handleClickSave = () => {
         if (newPassword === confirmPassword && newPassword !== oldPassword) {
-            // TODO: Implement save and close logic
-            alert('Save and close clicked');
+            dispatch(changePassword(newPassword));
             close();
         } else {
             alert('New password and confirm password do not match, or old password is the same as new password');
