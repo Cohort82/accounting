@@ -9,7 +9,9 @@ const SignIn = () => {
     const dispatch = useAppDispatch();
 
     const handleClickSignIn = () => {
-        dispatch(fetchUser(createToken(login, password)));
+        if (login.trim() && password.trim()) {
+            dispatch(fetchUser(createToken(login, password)));
+        }
     }
 
     const handleClickClear = () => {
