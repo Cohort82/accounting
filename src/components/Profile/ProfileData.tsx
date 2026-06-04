@@ -1,7 +1,19 @@
 import {useAppSelector} from "../../app/hooks.ts";
+import {useFetchUserQuery} from "../../features/api/accountingApi.ts";
 
 const ProfileData = () => {
-    const user = useAppSelector(state => state.user);
+    const token = useAppSelector(state => state.token);
+    const {data: user, isLoading} = useFetchUserQuery(token, {
+        skip: !token
+    });
+
+    if (isLoading) {
+        return <p>Loading...</p>;
+    }
+
+    if (!user) {
+        return <p>User data not found</p>;
+    }
 
     return (
         <>
